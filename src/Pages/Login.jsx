@@ -8,7 +8,8 @@ const Login = () => {
   const { Signin, googleSignIn } = useContext(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
-  console.log(location);
+
+  const from = location.state?.from || "/";
   const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -20,7 +21,7 @@ const Login = () => {
         toast.success("successfully Login")
         const user = result.user;
         console.log(user);
-        navigate(`${location.state ? location.state : "/"}`);
+        navigate(from, { replace: true }); ;
       })
       .catch((error) => {
         const errorCode = error.code;

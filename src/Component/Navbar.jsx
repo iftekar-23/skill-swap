@@ -9,7 +9,7 @@ import { toast } from "react-toastify";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { user, logout} = useContext(AuthContext)
+  const { user, logout } = useContext(AuthContext)
 
   const handleLogOut = () => {
     console.log("user trying to LogOut");
@@ -64,18 +64,36 @@ const Navbar = () => {
         </div>
 
 
-        {
-          user ? (
-            <button onClick={handleLogOut} className="btn btn-primary px-10 ">
+        <div className="hidden md:flex items-center space-x-4">
+          {user && (
+            <div className="relative group flex flex-col items-center">
+              <img
+                src={user.photoURL || 'https://via.placeholder.com/40'}
+                alt={user.displayName || "User"}
+                className="w-10 h-10 rounded-full border-2 border-blue-600 cursor-pointer"
+              />
+              {/* Tooltip below avatar */}
+              <span className="absolute top-full mt-1 bg-gray-800 text-white text-xs font-medium px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                {user.displayName || "User"}
+              </span>
+            </div>
+          )}
+
+          {user ? (
+            <button onClick={handleLogOut} className="btn btn-primary px-6">
               LogOut
-            </button>) :
-            (<Link
+            </button>
+          ) : (
+            <Link
               to="/auth/login"
               className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md shadow-md transition-transform transform hover:scale-105"
             >
               Login
-            </Link>)
-        }
+            </Link>
+          )}
+        </div>
+
+
 
 
         <div className="md:hidden">
@@ -142,6 +160,19 @@ const Navbar = () => {
             >
               My Profile
             </NavLink>
+
+            {user && (
+              <div className="flex flex-col items-center mb-4 px-4 py-2 border-b">
+                <img
+                  src={user.photoURL || 'https://via.placeholder.com/40'}
+                  alt={user.displayName || "User"}
+                  className="w-10 h-10 rounded-full border-2 border-blue-600"
+                />
+                <span className="text-sm text-gray-700 mt-1">{user.displayName}</span>
+              </div>
+            )}
+
+
 
             {
               user ? (

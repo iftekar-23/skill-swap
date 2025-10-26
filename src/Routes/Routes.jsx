@@ -7,6 +7,7 @@ import { AuthContext } from "../Provider/AuthProvider";
 import Login from "../Pages/Login";
 import Register from "../Pages/Register";
 import AuthLayout from "../Layouts/AuthLayout";
+import PrivateRoute from "../Provider/PrivateRoute";
 
 
 
@@ -26,7 +27,11 @@ const router = createBrowserRouter([
             },
             {
                 path: "/skills/:skillId",
-                element:<SkillDetails></SkillDetails>,
+                element:(
+                    <PrivateRoute>
+                        <SkillDetails></SkillDetails>
+                    </PrivateRoute>
+                ),
             },
         ])
     },
