@@ -4,6 +4,7 @@ import { useLoaderData } from 'react-router';
 import PopularSkillCard from '../Component/PopularSkillCard';
 import TopRatedProviders from '../Component/TopRatedProviders';
 import HowItWorks from '../Component/HowItWorks';
+import WhyChoose from '../Component/WhyChoose';
 
 const Home = () => {
 
@@ -37,7 +38,11 @@ const Home = () => {
             </div>
 
             <TopRatedProviders data={data}></TopRatedProviders>
-            <HowItWorks></HowItWorks>
+            <div>
+                <HowItWorks></HowItWorks>
+
+                <WhyChoose></WhyChoose>
+            </div>
         </div>
     );
 };
