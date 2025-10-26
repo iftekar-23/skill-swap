@@ -8,6 +8,8 @@ import "aos/dist/aos.css";
 import { Toaster } from "react-hot-toast";
 import { RouterProvider } from "react-router";
 import router from "./Routes/Routes.jsx";
+import AuthProvider from "./Provider/AuthProvider.jsx";
+import { ToastContainer } from "react-toastify";
 
 
 AOS.init({
@@ -17,8 +19,10 @@ AOS.init({
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={router} />
-    {/* React Hot Toast */}
-    <Toaster position="top-right" />
+    <AuthProvider>
+      <RouterProvider router={router} />
+      <ToastContainer></ToastContainer>
+      <Toaster position="top-right" />
+    </AuthProvider>
   </StrictMode>
 );
