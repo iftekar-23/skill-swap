@@ -12,7 +12,7 @@ const Navbar = () => {
   const { user, logout } = useContext(AuthContext)
 
   const handleLogOut = () => {
-    console.log("user trying to LogOut");
+    // console.log("user trying to LogOut");
     logout()
       .then(() => {
         toast.success('Successfully logout');

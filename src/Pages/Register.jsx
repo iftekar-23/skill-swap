@@ -14,7 +14,7 @@ const Register = () => {
     const handleGoogleLogin = () => {
         googleSignIn()
             .then((result) => {
-                console.log(result);
+                // console.log(result);
                 toast.success("Logged in with Google!");
                 navigate("/");
             })

@@ -16,12 +16,12 @@ const Login = () => {
         const form = e.target;
         const email = form.email.value;
         const password = form.password.value;
-        console.log({ email, password });
+        // console.log({ email, password });
         Signin(email, password)
             .then((result) => {
                 toast.success("successfully Login")
                 const user = result.user;
-                console.log(user);
+                // console.log(user);
                 navigate(from, { replace: true });;
             })
             .catch((error) => {
@@ -35,7 +35,7 @@ const Login = () => {
     const handleGoogleLogin = () => {
         googleSignIn()
             .then((result) => {
-                console.log(result)
+                // console.log(result)
                 toast.success("Logged in with Google!");
                 navigate(location.state?.from || "/");
             })

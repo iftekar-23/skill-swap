@@ -3,7 +3,7 @@
 ![React](https://img.shields.io/badge/React-17.0.2-blue?logo=react&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-auth-orange?logo=firebase&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.3.3-blue?logo=tailwind-css&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
+
 
 SkillSwap is a modern skill-sharing platform built with **React**, **Firebase Authentication**, and **Tailwind CSS**. Users can browse skills, book sessions, register/login, update their profiles, and authenticate with Google. The platform is fully responsive and optimized for a seamless experience.
 
@@ -11,7 +11,7 @@ SkillSwap is a modern skill-sharing platform built with **React**, **Firebase Au
 
 ## 🚀 Live Demo
 
-[Live Demo Link](https://your-deployed-project-link.com)
+[Live Demo Link](https://skills-swap-webapp.netlify.app/)
 
 ---
 
