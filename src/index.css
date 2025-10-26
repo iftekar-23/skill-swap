@@ -1,2 +1,18 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+
+.swiper-button-prev,
+.swiper-button-next {
+  color: white;          
+  transform: scale(0.8);  
+}
+
+
+@media (max-width: 768px) {
+  .swiper-button-prev,
+  .swiper-button-next {
+    transform: scale(0.3);  
+    top: 60%;               
+  }
+}
