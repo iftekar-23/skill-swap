@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const TopRatedProviders = ({ data }) => {
-  // get top 3 by rating
+  
   const topProviders = [...data].sort((a, b) => b.rating - a.rating).slice(0, 3);
 
   return (

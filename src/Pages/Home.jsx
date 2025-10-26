@@ -3,6 +3,7 @@ import HeroSlider from '../Component/HeroSlider';
 import { useLoaderData } from 'react-router';
 import PopularSkillCard from '../Component/PopularSkillCard';
 import TopRatedProviders from '../Component/TopRatedProviders';
+import HowItWorks from '../Component/HowItWorks';
 
 const Home = () => {
 
@@ -36,6 +37,7 @@ const Home = () => {
             </div>
 
             <TopRatedProviders data={data}></TopRatedProviders>
+            <HowItWorks></HowItWorks>
         </div>
     );
 };
