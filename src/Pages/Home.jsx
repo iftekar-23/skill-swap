@@ -1,7 +1,13 @@
 import React from 'react';
 import HeroSlider from '../Component/HeroSlider';
+import { useLoaderData } from 'react-router';
+import PopularSkillCard from '../Component/PopularSkillCard';
 
 const Home = () => {
+
+    const data = useLoaderData();
+    console.log(data)
+
     return (
         <div>
             <HeroSlider></HeroSlider>
@@ -14,6 +20,18 @@ const Home = () => {
                     individuals around the world. Learn something new or teach what you
                     love — that’s the spirit of SkillSwap!
                 </p>
+            </div>
+
+            <div className="container mx-auto px-4 py-10">
+                <h1 className="text-3xl font-bold text-center text-blue-600 mb-8">
+                    Popular Skills
+                </h1>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+                    {data.map((res) => (
+                        <PopularSkillCard key={res.skillId} res={res} />
+                    ))}
+                </div>
             </div>
         </div>
     );

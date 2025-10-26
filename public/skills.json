@@ -8,7 +8,7 @@
     "rating": 4.8,
     "slotsAvailable": 3,
     "description": "Learn acoustic guitar basics, simple chords, and rhythm techniques in an interactive beginner-friendly course.",
-    "image": "https://i.postimg.cc/wx7GbfXY/guitar-lesson.jpg",
+    "image": "https://i.ibb.co.com/pvCvNgpB/images-2.jpg",
     "category": "Music"
   },
   {
@@ -20,7 +20,7 @@
     "rating": 4.6,
     "slotsAvailable": 5,
     "description": "Conversational English sessions to improve pronunciation, fluency, and confidence for non-native speakers.",
-    "image": "https://i.postimg.cc/8z6nRk5N/english-class.jpg",
+    "image": "https://i.ibb.co.com/Q7TwCYPX/images-3.jpg",
     "category": "Language"
   },
   {
@@ -32,7 +32,7 @@
     "rating": 4.9,
     "slotsAvailable": 2,
     "description": "Master digital painting using Procreate and Photoshop — from sketching to professional illustration design.",
-    "image": "https://i.postimg.cc/ZYkT9kWZ/digital-art.jpg",
+    "image": "https://i.ibb.co.com/QvKJt1Fp/images-4.jpg",
     "category": "Design"
   },
   {
@@ -44,7 +44,7 @@
     "rating": 4.7,
     "slotsAvailable": 4,
     "description": "Learn HTML, CSS, and JavaScript to build responsive and modern websites from scratch with real projects.",
-    "image": "https://i.postimg.cc/RFYH2QyG/frontend-dev.jpg",
+    "image": "https://i.ibb.co.com/d4zWxGRS/The-Complete-Front-End-Web-Development-Course-best-Udemy-course.jpg",
     "category": "Technology"
   },
   {
@@ -56,7 +56,7 @@
     "rating": 4.5,
     "slotsAvailable": 6,
     "description": "Interactive writing sessions to enhance storytelling, character creation, and editing for beginners.",
-    "image": "https://i.postimg.cc/vBJ6wS3t/creative-writing.jpg",
+    "image": "https://i.ibb.co.com/tpDc8ZpV/Creative-writing-Generic-WORKSHOP-1024x1024.png",
     "category": "Literature"
   },
   {
@@ -68,7 +68,7 @@
     "rating": 4.8,
     "slotsAvailable": 5,
     "description": "Learn to capture stunning photos using DSLR or smartphone cameras — covering lighting, framing, and editing.",
-    "image": "https://i.postimg.cc/pd2FWrW9/photography.jpg",
+    "image": "https://i.ibb.co.com/hJyKy6ZM/Photo-Basics-cover.jpg",
     "category": "Art"
   }
 ]

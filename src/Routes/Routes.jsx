@@ -12,7 +12,8 @@ const router = createBrowserRouter([
         children:([
             {
                 index:true,
-                element:<Home></Home>
+                element:<Home></Home>,
+                loader: () => fetch('../skills.json').then(res => res.json())
             },
             {
                 path:'/profile',
