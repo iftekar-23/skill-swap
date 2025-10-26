@@ -8,6 +8,8 @@ import Login from "../Pages/Login";
 import Register from "../Pages/Register";
 import AuthLayout from "../Layouts/AuthLayout";
 import PrivateRoute from "../Provider/PrivateRoute";
+import ForgetPassword from "../Component/ForgetPassword";
+import Loading from "../Pages/Loading";
 
 
 
@@ -19,7 +21,8 @@ const router = createBrowserRouter([
             {
                 index: true,
                 element: <Home></Home>,
-                loader: () => fetch('../skills.json').then(res => res.json())
+                loader: () => fetch('../skills.json').then(res => res.json()),
+                hydrateFallbackElement:<Loading></Loading>
             },
             {
                 path: '/profile',
@@ -47,6 +50,10 @@ const router = createBrowserRouter([
                 path:'/auth/register',
                 element:<Register></Register>
             },
+            {
+                path:'forget-password', 
+                element:<ForgetPassword />
+            }
         ])
     },
 ])
