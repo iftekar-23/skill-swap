@@ -10,6 +10,9 @@ import AuthLayout from "../Layouts/AuthLayout";
 import PrivateRoute from "../Provider/PrivateRoute";
 import ForgetPassword from "../Component/ForgetPassword";
 import Loading from "../Pages/Loading";
+import AllItems from "../Pages/AllItems";
+import About from "../Pages/About";
+import Contact from "../Pages/Contact";
 
 
 
@@ -22,7 +25,19 @@ const router = createBrowserRouter([
                 index: true,
                 element: <Home></Home>,
                 loader: () => fetch('../skills.json').then(res => res.json()),
-                hydrateFallbackElement:<Loading></Loading>
+                hydrateFallbackElement: <Loading></Loading>
+            },
+            {
+                path: "/all-items",
+                element: <AllItems />,
+            },
+            {
+                path: "/about",
+                element: <About />,
+            },
+            {
+                path: "/contact",
+                element: <Contact />,
             },
             {
                 path: '/profile',
@@ -30,7 +45,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "/skills/:skillId",
-                element:(
+                element: (
                     <PrivateRoute>
                         <SkillDetails></SkillDetails>
                     </PrivateRoute>
@@ -39,20 +54,20 @@ const router = createBrowserRouter([
         ])
     },
     {
-        path:'/auth',
-        element:<AuthLayout></AuthLayout>,
-        children:([
+        path: '/auth',
+        element: <AuthLayout></AuthLayout>,
+        children: ([
             {
-                path:'/auth/login',
-                element:<Login></Login>
+                path: '/auth/login',
+                element: <Login></Login>
             },
             {
-                path:'/auth/register',
-                element:<Register></Register>
+                path: '/auth/register',
+                element: <Register></Register>
             },
             {
-                path:'forget-password', 
-                element:<ForgetPassword />
+                path: 'forget-password',
+                element: <ForgetPassword />
             }
         ])
     },
