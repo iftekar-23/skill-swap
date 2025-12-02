@@ -13,6 +13,7 @@ import Loading from "../Pages/Loading";
 import AllItems from "../Pages/AllItems";
 import About from "../Pages/About";
 import Contact from "../Pages/Contact";
+import ErrorPage from "../Pages/ErrorPage";
 
 
 
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
     {
         path: '/',
         element: <HomeLayout></HomeLayout>,
+        errorElement: <ErrorPage />, 
         children: ([
             {
                 index: true,
@@ -45,12 +47,9 @@ const router = createBrowserRouter([
             },
             {
                 path: "/skills/:skillId",
-                element: (
-                    <PrivateRoute>
-                        <SkillDetails></SkillDetails>
-                    </PrivateRoute>
-                ),
-            },
+                element: <SkillDetails />,
+            }
+
         ])
     },
     {

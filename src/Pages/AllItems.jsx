@@ -1,50 +1,118 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 const AllItems = () => {
   const [items, setItems] = useState([]);
+  const [filtered, setFiltered] = useState([]);
+
+  const [sortOrder, setSortOrder] = useState(""); 
+  const [category, setCategory] = useState("");
 
   useEffect(() => {
     fetch("/skills.json")
       .then((res) => res.json())
-      .then((data) => setItems(data));
+      .then((data) => {
+        setItems(data);
+        setFiltered(data);
+      });
   }, []);
 
+  // Handle Filter
+  const handleFilter = (value) => {
+    setCategory(value);
+    if (value === "") {
+      setFiltered(items);
+    } else {
+      const result = items.filter((item) => item.category === value);
+      setFiltered(result);
+    }
+  };
+
+  // Handle Sorting
+  const handleSort = (order) => {
+    setSortOrder(order);
+
+    let sortedData = [...filtered];
+
+    if (order === "asc") {
+      sortedData.sort((a, b) => a.price - b.price);
+    } else if (order === "desc") {
+      sortedData.sort((a, b) => b.price - a.price);
+    }
+
+    setFiltered(sortedData);
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-5 py-10">
-      <h1 className="text-3xl font-bold text-blue-600 text-center mb-8">
-        All Skill Items
+    <div className="max-w-7xl mx-auto px-5 py-12">
+      <h1 className="text-4xl font-extrabold text-center text-blue-600 mb-10">
+        Explore All Skill Items
       </h1>
 
-      {items.length === 0 ? (
-        <p className="text-center text-gray-600 text-lg">Loading...</p>
+      {/* Filter + Sort */}
+      <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+        
+        {/* Category Filter */}
+        <select
+          value={category}
+          onChange={(e) => handleFilter(e.target.value)}
+          className="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:ring-2 focus:ring-blue-600 w-full md:w-1/3"
+        >
+          <option value="">Filter by Category</option>
+          <option value="Web Development">Web Development</option>
+          <option value="Graphics Design">Graphics Design</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Programming">Programming</option>
+        </select>
+
+        {/* Sorting */}
+        <select
+          value={sortOrder}
+          onChange={(e) => handleSort(e.target.value)}
+          className="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:ring-2 focus:ring-blue-600 w-full md:w-1/3"
+        >
+          <option value="">Sort by Price</option>
+          <option value="asc">Low → High</option>
+          <option value="desc">High → Low</option>
+        </select>
+      </div>
+
+      {/* Items Grid */}
+      {filtered.length === 0 ? (
+        <p className="text-center text-gray-600 text-lg">No items found...</p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.map((item) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          {filtered.map((item) => (
             <div
-              key={item.id}
-              className="bg-white rounded-lg shadow-lg p-5 hover:shadow-xl hover:-translate-y-1 transition"
+              key={item.skillId}
+              className="bg-white rounded-2xl shadow-lg p-5 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
             >
               <img
                 src={item.image}
                 alt={item.title}
-                className="w-full h-48 object-cover rounded-lg"
+                className="w-full h-48 object-cover rounded-xl"
               />
 
-              <h2 className="text-xl font-bold mt-4 text-gray-800">
+              <h2 className="text-2xl font-bold mt-4 text-gray-800">
                 {item.title}
               </h2>
 
-              <p className="text-gray-600 my-2">
-                {item.description.slice(0, 60)}...
+              <p className="text-gray-600 mt-2 mb-3">
+                {item.description.slice(0, 70)}...
               </p>
 
-              <p className="font-semibold text-blue-600 mt-2">
-                Category: {item.category}
-              </p>
+              <div className="flex justify-between items-center mb-3">
+                <p className="font-semibold text-blue-600">
+                  Category: {item.category}
+                </p>
+                <p className="font-bold text-green-600">${item.price}</p>
+              </div>
 
-              <button className="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition w-full">
-                View Details
-              </button>
+              <Link to={`/skills/${item.skillId}`}>
+                <button className="mt-4 w-full bg-blue-600 text-white py-2 rounded-xl font-semibold hover:bg-blue-700 transition">
+                  View Details
+                </button>
+              </Link>
             </div>
           ))}
         </div>
